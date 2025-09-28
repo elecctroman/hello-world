@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Bayi Paneli{% endblock %}
+{% block content %}
+<h2 class="mb-4">Hoş geldiniz {{ current_user.email }}</h2>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card text-bg-dark">
+      <div class="card-body">
+        <h5 class="card-title">Bakiyeniz</h5>
+        <p class="display-6">{{ '%.2f'|format(balance) }} ₺</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">Hızlı İşlemler</div>
+      <div class="card-body d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-primary" href="{{ url_for('dealer.orders') }}">Yeni Sipariş</a>
+        <a class="btn btn-outline-secondary" href="{{ url_for('dealer.balance') }}">Bakiye Yükle</a>
+        <a class="btn btn-outline-info" href="{{ url_for('dealer.tickets') }}">Destek Talebi</a>
+        <a class="btn btn-outline-success" href="{{ url_for('dealer.products') }}">Ürünler</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mt-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Son Siparişler</div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          {% for order in recent_orders %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>#{{ order.id }} - {{ order.package.name }}</span>
+            <span class="badge text-bg-secondary">{{ order.status }}</span>
+          </li>
+          {% else %}
+          <li class="list-group-item">Henüz sipariş bulunmuyor.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Destek Talepleriniz</div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          {% for ticket in tickets %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>#{{ ticket.id }} - {{ ticket.subject }}</span>
+            <span class="badge text-bg-secondary">{{ ticket.status }}</span>
+          </li>
+          {% else %}
+          <li class="list-group-item">Henüz destek talebiniz yok.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

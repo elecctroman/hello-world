@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Destek Talepleri{% endblock %}
+{% block content %}
+<h2 class="mb-4">Destek Talepleri</h2>
+<div class="accordion" id="ticketAccordion">
+  {% for ticket in tickets %}
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="heading{{ ticket.id }}">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ ticket.id }}">
+        #{{ ticket.id }} - {{ ticket.subject }} ({{ ticket.user.email }}) - {{ ticket.status }}
+      </button>
+    </h2>
+    <div id="collapse{{ ticket.id }}" class="accordion-collapse collapse" data-bs-parent="#ticketAccordion">
+      <div class="accordion-body">
+        <p><strong>Talep:</strong></p>
+        <p>{{ ticket.message }}</p>
+        <hr>
+        <p><strong>Yanıtlar:</strong></p>
+        <ul class="list-group mb-3">
+          {% for response in ticket.responses %}
+          <li class="list-group-item">
+            <div class="fw-bold">{{ response.author.email }} - {{ response.created_at.strftime('%d.%m.%Y %H:%M') }}</div>
+            <div>{{ response.message }}</div>
+          </li>
+          {% else %}
+          <li class="list-group-item">Yanıt bulunmuyor.</li>
+          {% endfor %}
+        </ul>
+        <form method="post">
+          <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
+          <div class="mb-3">
+            <textarea class="form-control" name="message" rows="3" placeholder="Yanıtınız" required></textarea>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="close_{{ ticket.id }}" name="close_ticket">
+            <label class="form-check-label" for="close_{{ ticket.id }}">Talebi kapat</label>
+          </div>
+          <button class="btn btn-primary">Yanıtla</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

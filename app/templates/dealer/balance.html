@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Bakiye İşlemleri{% endblock %}
+{% block content %}
+<h2 class="mb-4">Bakiye İşlemleri</h2>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card mb-4">
+      <div class="card-header">Bakiye Yükleme Talebi</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label" for="amount">Tutar</label>
+            <input class="form-control" type="number" step="0.01" id="amount" name="amount" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="reference">Ödeme Referansı</label>
+            <input class="form-control" type="text" id="reference" name="reference" required>
+          </div>
+          <button class="btn btn-primary w-100">Talep Oluştur</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">İşlem Geçmişi</div>
+      <div class="card-body table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Tarih</th>
+              <th>Tutar</th>
+              <th>Tür</th>
+              <th>Açıklama</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for transaction in transactions %}
+            <tr>
+              <td>{{ transaction.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+              <td>{{ '%.2f'|format(transaction.amount) }} ₺</td>
+              <td>{{ transaction.type }}</td>
+              <td>{{ transaction.description }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="4">Henüz işlem bulunmuyor.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Paket Satın Al - Bayi Paneli{% endblock %}
+{% block content %}
+<h2 class="mb-4">Paket Seçimi</h2>
+<form method="post">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="list-group mb-4">
+        {% for package in packages %}
+        <label class="list-group-item">
+          <input class="form-check-input me-1" type="radio" name="package_id" value="{{ package.id }}" required>
+          <strong>{{ package.name }}</strong> - {{ package.price }} ₺
+          <div class="small text-muted">{{ package.description }}</div>
+        </label>
+        {% else %}
+        <div class="alert alert-info">Henüz aktif paket bulunmamaktadır.</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="mb-3">
+        <label class="form-label" for="email">E-posta</label>
+        <input class="form-control" type="email" id="email" name="email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="full_name">Ad Soyad</label>
+        <input class="form-control" type="text" id="full_name" name="full_name" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="company_name">Firma Adı</label>
+        <input class="form-control" type="text" id="company_name" name="company_name">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="phone">Telefon</label>
+        <input class="form-control" type="text" id="phone" name="phone" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="payment_reference">Ödeme Referansı</label>
+        <input class="form-control" type="text" id="payment_reference" name="payment_reference" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="additional_notes">Ek Notlar</label>
+        <textarea class="form-control" id="additional_notes" name="additional_notes" rows="3"></textarea>
+      </div>
+      <button class="btn btn-success">Sipariş Ver</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

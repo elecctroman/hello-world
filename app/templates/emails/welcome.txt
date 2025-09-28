@@ -1,0 +1,12 @@
+Merhaba,
+
+Bayi paneline erişiminiz oluşturuldu.
+
+Giriş bilgileri:
+E-posta: {{ email }}
+Şifre: {{ password }}
+Seçtiğiniz paket: {{ package.name }} ({{ package.price }} ₺)
+
+Panel üzerinden siparişlerinizi yönetebilir ve destek taleplerinizi oluşturabilirsiniz.
+
+İyi çalışmalar.

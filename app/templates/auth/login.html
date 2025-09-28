@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Giriş - Bayi Paneli{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-4">
+    <h2 class="mb-4 text-center">Bayi Paneli Giriş</h2>
+    <form method="post">
+      <div class="mb-3">
+        <label for="email" class="form-label">E-posta</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Şifre</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+    </form>
+    <div class="mt-3 d-flex justify-content-between">
+      <a href="{{ url_for('auth.register') }}">Paket satın al</a>
+      <a href="{{ url_for('auth.forgot_password') }}">Şifremi unuttum</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

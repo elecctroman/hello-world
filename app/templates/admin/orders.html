@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Sipariş Yönetimi{% endblock %}
+{% block content %}
+<h2 class="mb-4">Sipariş Yönetimi</h2>
+<div class="card">
+  <div class="card-body table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Kullanıcı</th>
+          <th>Paket</th>
+          <th>Durum</th>
+          <th>Ödeme Ref.</th>
+          <th>Detay</th>
+          <th>Güncelle</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.user.email }}</td>
+          <td>{{ order.package.name }}</td>
+          <td><span class="badge text-bg-secondary text-uppercase">{{ order.status }}</span></td>
+          <td>{{ order.payment_reference }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-info" data-bs-toggle="collapse" data-bs-target="#order-{{ order.id }}">Göster</button>
+          </td>
+          <td>
+            <form method="post" class="d-flex gap-2">
+              <input type="hidden" name="order_id" value="{{ order.id }}">
+              <select class="form-select form-select-sm" name="status">
+                <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>Bekliyor</option>
+                <option value="processing" {% if order.status == 'processing' %}selected{% endif %}>İşleniyor</option>
+                <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>Teslim Edildi</option>
+              </select>
+              <button class="btn btn-sm btn-primary">Kaydet</button>
+            </form>
+          </td>
+        </tr>
+        <tr class="collapse" id="order-{{ order.id }}">
+          <td colspan="7">
+            <pre class="mb-0">{{ order.get_form_data() | tojson(indent=2) }}</pre>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

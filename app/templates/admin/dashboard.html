@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Yönetim Paneli{% endblock %}
+{% block content %}
+<h2 class="mb-4">Yönetim Paneli</h2>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card text-bg-primary">
+      <div class="card-body">
+        <h5 class="card-title">Toplam Kullanıcı</h5>
+        <p class="display-6">{{ user_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-success">
+      <div class="card-body">
+        <h5 class="card-title">Aktif Paket</h5>
+        <p class="display-6">{{ package_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-warning">
+      <div class="card-body">
+        <h5 class="card-title">Bekleyen Sipariş</h5>
+        <p class="display-6">{{ open_orders }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mt-4">
+  <a class="btn btn-outline-light me-2" href="{{ url_for('admin.manage_users') }}">Kullanıcılar</a>
+  <a class="btn btn-outline-light me-2" href="{{ url_for('admin.manage_packages') }}">Paketler</a>
+  <a class="btn btn-outline-light me-2" href="{{ url_for('admin.manage_orders') }}">Siparişler</a>
+  <a class="btn btn-outline-light me-2" href="{{ url_for('admin.manage_products') }}">Ürünler</a>
+  <a class="btn btn-outline-light" href="{{ url_for('admin.manage_tickets') }}">Destek Talepleri</a>
+</div>
+{% endblock %}
